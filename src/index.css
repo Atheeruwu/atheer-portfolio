@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Space Grotesk", sans-serif;
+  background: #2b0a1a;
+  color: #f3f4f6;
+}
+
+@layer utilities {
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .animate-blink {
+    animation: blink 0.8s step-end infinite;
+  }
+
+  @keyframes loading {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(250%);
+    }
+  }
+
+  .animate-loading-bar {
+    animation: loading 0.8s ease infinite;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.confetti {
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20%;
+  width: 8px;
+  height: 14px;
+  opacity: 0.8;
+  border-radius: 2px;
+  background: #ff8ccf;
+  animation: confetti-fall var(--duration, 10s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.confetti-piece:nth-child(3n) {
+  background: #ff5da2;
+}
+
+.confetti-piece:nth-child(4n) {
+  background: #c77dff;
+}
+
+.confetti-piece:nth-child(5n) {
+  background: #ffb3d9;
+}
+
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-15vh) rotate(0deg);
+  }
+  100% {
+    transform: translateY(120vh) rotate(var(--spin, 360deg));
+  }
+}
